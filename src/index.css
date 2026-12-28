@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DALMURI (Template 35) EXACT DESIGN SYSTEM — DANCHEONG PALETTE
+   ============================================================ */
+:root {
+  --c-paper: #fbf7ef;
+  --c-ink: #15131a;
+  --c-blue: #1f4fa3;
+  --c-red: #d7263d;
+  --c-yellow: #f6c445;
+  --c-jade: #2f9e7a;
+  --c-pink: #ff8fb1;
+
+  --t-pink: color-mix(in srgb, var(--c-pink) 30%, var(--c-paper));
+  --t-yellow: color-mix(in srgb, var(--c-yellow) 36%, var(--c-paper));
+  --t-jade: color-mix(in srgb, var(--c-jade) 22%, var(--c-paper));
+  --t-blue: color-mix(in srgb, var(--c-blue) 16%, var(--c-paper));
+
+  --line: 2.5px;
+  --radius: 6px;
+  --ol: var(--line) solid var(--c-ink);
+  --shadow: 4px 4px 0 var(--c-ink);
+  --shadow-lg: 8px 8px 0 var(--c-ink);
+
+  --font-display: "Black Han Sans", "Arial Black", sans-serif;
+  --font-text: "IBM Plex Sans KR", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-text);
+    background: var(--c-paper);
+    color: var(--c-ink);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--c-paper);
+    color: var(--c-ink);
+    font-size: 16px;
+    line-height: 1.58;
+    overflow-x: clip;
+  }
+}
+
+/* Display typography — Black Han Sans is naturally ultra-heavy at weight 400 */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.dl-h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+}
+
+.dl-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.6vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.dl-mark {
+  font-family: var(--font-text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* 9-color Saek rainbow border strip (Dalmuri signature!) */
+.saek-strip {
+  height: 7px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #d7263d 0 11.1%,
+    #f6c445 11.1% 22.2%,
+    #2f9e7a 22.2% 33.3%,
+    #1f4fa3 33.3% 44.4%,
+    #fbf7ef 44.4% 55.5%,
+    #ff8fb1 55.5% 66.6%,
+    #d7263d 66.6% 77.7%,
+    #f6c445 77.7% 88.8%,
+    #2f9e7a 88.8% 100%
+  );
+}
+
+/* Hard-Shadowed Neo-Brutalist Buttons */
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: var(--ol);
+  border-radius: var(--radius);
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  padding: 0.72rem 1.35rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  cursor: pointer;
+}
+.dl-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--c-ink);
+}
+.dl-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--c-ink);
+}
+.dl-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow);
+}
+
+.dl-btn-red {
+  background: var(--c-red);
+  color: #ffffff;
+}
+.dl-btn-yellow {
+  background: var(--c-yellow);
+  color: var(--c-ink);
+}
+.dl-btn-paper {
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+.dl-btn-jade {
+  background: var(--c-jade);
+  color: #ffffff;
+}
+.dl-btn-ink {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+/* Cards with hard border + shadow */
+.dl-card {
+  background: var(--c-paper);
+  border: var(--ol);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Pojagi Patchwork Grid Wrapper (Dalmuri signature!) */
+.pojagi-frame {
+  border: var(--ol);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  background: var(--c-ink);
+  display: grid;
+  gap: 2.5px;
+  overflow: hidden;
+}
+
+.pojagi-cell {
+  position: relative;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+.pojagi-cell::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1.5px dashed color-mix(in srgb, var(--c-ink) 28%, transparent);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* Wishlist Heart Circle */
+.dl-heart {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2px solid var(--c-ink);
+  background: var(--c-paper);
+  color: var(--c-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.dl-heart:hover {
+  transform: scale(1.08);
+}
+.dl-heart.on {
+  background: var(--c-red);
+  color: #fff;
+}
+
+/* Inputs */
+.dl-input {
+  width: 100%;
+  border: var(--ol);
+  border-radius: var(--radius);
+  background: #ffffff;
+  color: var(--c-ink);
+  font-family: var(--font-text);
+  font-size: 0.94rem;
+  font-weight: 500;
+  padding: 0.65rem 0.9rem;
+  transition: box-shadow 0.14s ease;
+}
+.dl-input:focus {
+  outline: none;
+  box-shadow: 4px 4px 0 var(--c-blue);
+}
+
+/* Tilted Accent Helpers */
+.tilt-hero-strip {
+  transform: rotate(-1.1deg);
+}
+.tilt-featured {
+  transform: rotate(-2deg);
+  transition: transform 0.25s ease;
+}
+.tilt-featured:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+/* Pill Navigation Hover */
+.dl-nav-link {
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--c-ink);
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+}
+.dl-nav-link:hover,
+.dl-nav-link.active {
+  background: var(--c-yellow);
+}
+
+/* New Drop Pop Animation */
+@keyframes popIn {
+  0% { transform: scale(0.96); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop-in {
+  animation: popIn 0.35s ease-out forwards;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--c-paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-ink);
+}
