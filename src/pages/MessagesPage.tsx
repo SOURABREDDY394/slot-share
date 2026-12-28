@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { Send } from 'lucide-react';
+import { ArrowLeft, Send } from 'lucide-react';
 import { useSlotShare } from '../context/SlotShareContext';
 import { formatRelative } from '../utils/format';
 
 export const MessagesPage: React.FC = () => {
   const { state, currentUser, activeThreadId, setActiveThreadId, sendMessage, openSlot } = useSlotShare();
   const [draft, setDraft] = useState('');
+  const [mobileChatOpen, setMobileChatOpen] = useState(false);
 
   const threads = useMemo(() => {
     const ids = Array.from(new Set(state.messages.map((m) => m.slotId)));
@@ -20,17 +21,17 @@ export const MessagesPage: React.FC = () => {
   const active = threads.find((t) => t.slot?.id === activeThreadId) || threads[0];
 
   return (
-    <div className="min-h-screen bg-[#fbf7ef] pb-20">
-      <div className="border-b-[2.5px] border-[#15131a] bg-[#ff8fb1] py-10">
+    <div className="min-h-screen bg-[#fbf7ef] pb-24 lg:pb-20">
+      <div className="border-b-[2.5px] border-[#15131a] bg-[#ff8fb1] py-8 md:py-10">
         <div className="mx-auto max-w-[1320px] px-4 md:px-6">
           <span className="dl-mark text-[#15131a]/80">INBOX</span>
           <h1 className="dl-h2 mt-1 text-[#15131a]">Messages</h1>
         </div>
       </div>
 
-      <div className="mx-auto mt-8 max-w-[1320px] px-4 md:px-6">
-        <div className="dl-card grid min-h-[480px] grid-cols-1 overflow-hidden bg-white md:grid-cols-[300px_1fr]">
-          <div className="divide-y-2 divide-[#15131a]/15 border-b-2 md:border-b-0 md:border-r-[2.5px] border-[#15131a]">
+      <div className="mx-auto mt-6 md:mt-8 max-w-[1320px] px-4 md:px-6">
+        <div className="dl-card grid min-h-[460px] grid-cols-1 overflow-hidden bg-white md:grid-cols-[300px_1fr]">
+          <div className={`${mobileChatOpen ? 'hidden md:block' : 'block'} divide-y-2 divide-[#15131a]/15 md:border-r-[2.5px] border-[#15131a]`}>
             {threads.map(({ slot, msgs }) => {
               if (!slot) return null;
               const last = msgs[msgs.length - 1];
@@ -38,7 +39,10 @@ export const MessagesPage: React.FC = () => {
               return (
                 <button
                   key={slot.id}
-                  onClick={() => setActiveThreadId(slot.id)}
+                  onClick={() => {
+                    setActiveThreadId(slot.id);
+                    setMobileChatOpen(true);
+                  }}
                   className={`w-full px-4 py-4 text-left transition cursor-pointer ${
                     sel ? 'bg-[#f6c445]' : 'hover:bg-[#fbf7ef]'
                   }`}
@@ -52,14 +56,23 @@ export const MessagesPage: React.FC = () => {
           </div>
 
           {active?.slot ? (
-            <div className="flex flex-col">
-              <div className="flex items-center justify-between border-b-[2.5px] border-[#15131a] bg-[#fbf7ef] px-5 py-3.5">
-                <div>
-                  <div className="font-display text-xl text-[#15131a]">{active.slot.title}</div>
-                  <div className="text-xs font-semibold text-[#15131a]/65">{active.slot.venue}</div>
+            <div className={`${mobileChatOpen ? 'flex' : 'hidden md:flex'} flex-col`}>
+              <div className="flex items-center justify-between gap-2 border-b-[2.5px] border-[#15131a] bg-[#fbf7ef] px-4 md:px-5 py-3.5">
+                <div className="flex items-center gap-2 min-w-0">
+                  <button
+                    onClick={() => setMobileChatOpen(false)}
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded border-2 border-[#15131a] bg-white md:hidden cursor-pointer"
+                    aria-label="Back to chats"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                  </button>
+                  <div className="min-w-0">
+                    <div className="truncate font-display text-lg md:text-xl text-[#15131a]">{active.slot.title}</div>
+                    <div className="truncate text-xs font-semibold text-[#15131a]/65">{active.slot.venue}</div>
+                  </div>
                 </div>
-                <button onClick={() => openSlot(active.slot!.id)} className="dl-btn dl-btn-paper !py-1.5 !px-3 !text-xs">
-                  View ticket
+                <button onClick={() => openSlot(active.slot!.id)} className="dl-btn dl-btn-paper !py-1.5 !px-3 !text-xs shrink-0">
+                  Ticket
                 </button>
               </div>
               <div className="flex-1 overflow-y-auto bg-[#fbf7ef] p-5 space-y-3">

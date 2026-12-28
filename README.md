@@ -4,7 +4,7 @@ Pass on spare **movie tickets**, **concert passes**, **restaurant reservations**
 
 ## Features
 
-- **Sign In / Create Account + Guest Mode** (split welcome screen with quick demo accounts and `$100` starter demo balance for new accounts)
+- **Sign In / Create Account + Guest Mode** (split welcome screen with quick demo accounts and `₹5,000` starter demo balance for new accounts)
 - **Rich event & ticket details** for every category:
   - Movies: format (`IMAX 70mm`, `Dolby Atmos`, `4DX`), language, screen/hall, exact seat numbers, runtime, rating
   - Concerts & Events: artist, section/row, gate, doors open time, transfer app

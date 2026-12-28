@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bell, Heart, Menu, Plus, Search, X } from 'lucide-react';
+import { Bell, Compass, Heart, Home, Menu, Plus, Search, Ticket, Wallet, X } from 'lucide-react';
 import { useSlotShare } from '../context/SlotShareContext';
 import type { AppView } from '../types';
 import { formatMoney } from '../utils/format';
@@ -34,18 +34,20 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
+    <>
     <div className="sticky top-0 z-40">
       {/* Top #15131a Promo Bar (Dalmuri signature!) */}
-      <div className="bg-[#15131a] px-4 py-1.5 text-center text-[12px] font-semibold tracking-wide text-[#fbf7ef]">
-        <span className="text-[#f6c445]">TONIGHT</span> · {openCount} open drops · Movie tickets, concerts &amp; tables up to{' '}
+      <div className="bg-[#15131a] px-3 py-1.5 text-center text-[11px] sm:text-[12px] font-semibold tracking-wide text-[#fbf7ef] truncate">
+        <span className="text-[#f6c445]">TONIGHT</span> · {openCount} open drops · Up to{' '}
         <span className="text-[#f6c445]">60% off</span>
+        <span className="hidden sm:inline"> · Movies, concerts &amp; tables</span>
       </div>
       {/* 9-Color Saek Rainbow Border */}
       <div className="saek-strip" />
 
-      {/* Main Sticky 68px Cream Header */}
-      <header className="h-[68px] border-b-[2.5px] border-[#15131a] bg-[#fbf7ef]">
-        <div className="mx-auto flex h-full max-w-[1380px] items-center justify-between gap-4 px-4 md:px-6">
+      {/* Main Sticky Header */}
+      <header className="h-[60px] md:h-[68px] border-b-[2.5px] border-[#15131a] bg-[#fbf7ef]">
+        <div className="mx-auto flex h-full max-w-[1380px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-4 md:px-6">
           {/* Logo with Dalmuri dotted sun halo badge */}
           <button
             onClick={() => {
@@ -53,12 +55,12 @@ export const Navbar: React.FC = () => {
               setMenuOpen(false);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-2.5 cursor-pointer shrink-0"
+            className="flex items-center gap-2 cursor-pointer shrink-0"
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-dotted border-[#1f4fa3]">
-              <span className="h-5 w-5 rounded-full border-[2.5px] border-[#15131a] bg-[#f6c445]" />
+            <span className="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border-2 border-dotted border-[#1f4fa3]">
+              <span className="h-4 w-4 sm:h-5 sm:w-5 rounded-full border-[2.5px] border-[#15131a] bg-[#f6c445]" />
             </span>
-            <span className="font-display text-[1.65rem] leading-none text-[#15131a]">
+            <span className="font-display text-[1.45rem] sm:text-[1.65rem] leading-none text-[#15131a]">
               SlotShare
             </span>
             <span className="hidden sm:inline-block rounded bg-[#d7263d] px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none text-white">
@@ -244,5 +246,48 @@ export const Navbar: React.FC = () => {
         </div>
       )}
     </div>
+
+    {/* Sleek Dalmuri Mobile Bottom Navigation Bar */}
+    <nav
+      aria-label="Mobile navigation"
+      className="mobile-nav-safe fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t-[2.5px] border-[#15131a] bg-[#fbf7ef] pt-1.5 px-1 lg:hidden"
+    >
+      {(
+        [
+          { id: 'home', label: 'Home', icon: <Home className="h-4.5 w-4.5" /> },
+          { id: 'browse', label: 'Browse', icon: <Compass className="h-4.5 w-4.5" /> },
+          { id: 'post', label: 'Post', icon: <Plus className="h-5 w-5 stroke-[2.5]" />, accent: true },
+          { id: 'bookings', label: 'Tickets', icon: <Ticket className="h-4.5 w-4.5" /> },
+          { id: 'wallet', label: 'Wallet', icon: <Wallet className="h-4.5 w-4.5" /> },
+        ] as const
+      ).map((item) => {
+        const active = view === item.id;
+        return (
+          <button
+            key={item.id}
+            onClick={() => {
+              if (item.id === 'browse') openBrowse('All');
+              else setView(item.id);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold cursor-pointer"
+          >
+            <span
+              className={`flex h-7 w-10 items-center justify-center rounded-full transition ${
+                'accent' in item && item.accent
+                  ? 'border-2 border-[#15131a] bg-[#f6c445] text-[#15131a]'
+                  : active
+                  ? 'bg-[#1f4fa3] text-white'
+                  : 'text-[#15131a]/75'
+              }`}
+            >
+              {item.icon}
+            </span>
+            <span className={active ? 'text-[#1f4fa3]' : 'text-[#15131a]/80'}>{item.label}</span>
+          </button>
+        );
+      })}
+    </nav>
+    </>
   );
 };

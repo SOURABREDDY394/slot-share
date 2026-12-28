@@ -5,7 +5,7 @@ import { downloadTextFile, formatDateTime, formatMoney } from '../utils/format';
 
 export const WalletPage: React.FC = () => {
   const { state, currentUser, walletAction, notify } = useSlotShare();
-  const [amount, setAmount] = useState(50);
+  const [amount, setAmount] = useState(1000);
 
   const entries = state.walletEntries.filter((w) => w.userId === currentUser.id);
 
@@ -48,7 +48,7 @@ export const WalletPage: React.FC = () => {
         </div>
 
         <div className="dl-card flex flex-wrap items-center gap-3 bg-white p-5">
-          <input type="number" min={5} step={5} value={amount} onChange={(e) => setAmount(Number(e.target.value))} className="dl-input !w-[130px] font-bold tabular" />
+          <input type="number" min={50} step={100} value={amount} onChange={(e) => setAmount(Number(e.target.value))} className="dl-input !w-[140px] font-bold tabular" />
           <button onClick={() => walletAction('top_up', amount)} className="dl-btn dl-btn-red !py-2 !text-xs">
             + Add funds
           </button>

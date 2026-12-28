@@ -118,7 +118,7 @@ export const TicketModal: React.FC = () => {
         role="dialog"
         aria-modal="true"
         aria-label={activeSlot.title}
-        className="flex max-h-[92vh] w-full max-w-[880px] flex-col overflow-hidden rounded-[6px] border-[3px] border-[#15131a] bg-[#fbf7ef] shadow-[10px_10px_0_#15131a]"
+        className="flex max-h-[94dvh] w-full max-w-[880px] flex-col overflow-hidden rounded-[6px] border-[3px] border-[#15131a] bg-[#fbf7ef] shadow-[6px_6px_0_#15131a] md:shadow-[10px_10px_0_#15131a]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="saek-strip shrink-0" />

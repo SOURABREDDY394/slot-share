@@ -9,7 +9,7 @@ export const AuthPage: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [city, setCity] = useState('San Francisco');
+  const [city, setCity] = useState('Bengaluru');
   const [error, setError] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -46,8 +46,8 @@ export const AuthPage: React.FC = () => {
       <div className="saek-strip" />
 
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr]">
-        {/* LEFT: Bold Cobalt Showcase Panel */}
-        <div className="relative overflow-hidden bg-[#1f4fa3] px-6 py-12 md:px-12 lg:py-16 text-[#fbf7ef] flex flex-col justify-between border-b-[2.5px] lg:border-b-0 lg:border-r-[2.5px] border-[#15131a]">
+        {/* LEFT: Bold Cobalt Showcase Panel (below auth card on phones so login is instant!) */}
+        <div className="order-2 lg:order-1 relative overflow-hidden bg-[#1f4fa3] px-5 py-10 md:px-12 lg:py-16 text-[#fbf7ef] flex flex-col justify-between border-t-[2.5px] lg:border-t-0 lg:border-r-[2.5px] border-[#15131a]">
           <div>
             <div className="flex items-center gap-2.5">
               <span className="relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-dotted border-[#f6c445]">
@@ -114,7 +114,7 @@ export const AuthPage: React.FC = () => {
         </div>
 
         {/* RIGHT: Warm Cream Auth Card */}
-        <div className="flex items-center justify-center px-5 py-12 md:px-10">
+        <div className="order-1 lg:order-2 flex items-center justify-center px-4 py-8 sm:px-6 md:px-10">
           <div className="w-full max-w-[440px]">
             <div className="rounded-[6px] border-[3px] border-[#15131a] bg-white p-7 md:p-8 shadow-[8px_8px_0_#15131a]">
               {/* Mode Toggle */}
@@ -155,7 +155,7 @@ export const AuthPage: React.FC = () => {
               <p className="mt-1.5 text-sm text-[#15131a]/70">
                 {mode === 'signin'
                   ? 'Sign in to claim tickets, post spare bookings, or message sellers.'
-                  : 'Create a free account — includes $100 starter demo wallet balance.'}
+                  : 'Create a free account — includes ₹5,000 starter demo wallet balance.'}
               </p>
 
               <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
@@ -199,7 +199,7 @@ export const AuthPage: React.FC = () => {
                     <input
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      placeholder="San Francisco"
+                      placeholder="Bengaluru"
                       className="dl-input"
                     />
                   </div>

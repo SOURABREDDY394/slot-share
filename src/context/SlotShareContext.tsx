@@ -11,8 +11,8 @@ import type {
 } from '../types';
 import { formatMoney, maskRef, randomCode, randomPin } from '../utils/format';
 
-const STORAGE_KEY = 'slotshare_v2_summit';
-const CHANNEL_NAME = 'slotshare_v2_sync';
+const STORAGE_KEY = 'slotshare_v3_inr';
+const CHANNEL_NAME = 'slotshare_v3_sync';
 
 export interface ToastItem {
   id: string;
@@ -204,7 +204,7 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         name: displayName,
         handle: `@${clean.split('@')[0] || 'member'}`,
         email: clean,
-        city: 'San Francisco',
+        city: 'Bengaluru',
         initials,
         memberSince: '2026',
         verifiedEmail: true,
@@ -213,14 +213,14 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         completedTransfers: 0,
         rating: 5.0,
         reviewCount: 0,
-        walletBalance: 100,
+        walletBalance: 5000,
         totalSaved: 0,
         totalRecovered: 0,
         bio: 'New on SlotShare — looking for great movie seats and tables!',
         reviews: [],
       };
       setState((p) => ({ ...p, users: [...p.users, newUser], currentUserId: newUser.id, authMode: 'user' }));
-      notify(`Signed in as ${displayName}`, '$100 starter demo balance ready', 'ok');
+      notify(`Signed in as ${displayName}`, '₹5,000 starter demo balance ready', 'ok');
     }
     setView('home');
   }, [state.users, notify]);
@@ -235,7 +235,7 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       name: cleanName,
       handle,
       email: cleanEmail,
-      city: city.trim() || 'San Francisco',
+      city: city.trim() || 'Bengaluru',
       initials,
       memberSince: '2026',
       verifiedEmail: true,
@@ -244,14 +244,14 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       completedTransfers: 0,
       rating: 5.0,
       reviewCount: 0,
-      walletBalance: 100,
+      walletBalance: 5000,
       totalSaved: 0,
       totalRecovered: 0,
       bio: 'Excited to grab and share tickets, tables, and spare slots!',
       reviews: [],
     };
     setState((p) => ({ ...p, users: [...p.users, newUser], currentUserId: newUser.id, authMode: 'user' }));
-    notify(`Welcome to SlotShare, ${cleanName}!`, '$100 starter balance added for testing.', 'ok');
+    notify(`Welcome to SlotShare, ${cleanName}!`, '₹5,000 starter balance added for testing.', 'ok');
     setView('home');
   }, [notify]);
 
@@ -518,7 +518,7 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       alerts: [
         {
           id: `al-${Date.now()}`,
-          label: label.trim() || `${category} under $${maxPrice}`,
+          label: label.trim() || `${category} under ₹${maxPrice.toLocaleString('en-IN')}`,
           category,
           area: area.trim() || 'Any',
           maxPrice,
@@ -562,7 +562,7 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           userId: currentUser.id,
           type,
           amount: delta,
-          label: type === 'top_up' ? 'Wallet Top-Up (Card ••4242)' : 'Bank Withdrawal',
+          label: type === 'top_up' ? 'Wallet Top-Up (UPI)' : 'Bank Withdrawal (UPI)',
           at: new Date().toISOString(),
           refCode: `TX-${Math.floor(10000 + Math.random() * 89999)}`,
         },
@@ -612,7 +612,7 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       venue: sample.venue,
       address: sample.area,
       area: sample.area,
-      city: 'San Francisco',
+      city: 'Bengaluru',
       startAt: new Date(Date.now() + startOffset).toISOString(),
       endAt: new Date(Date.now() + startOffset + sample.durationMins * 60000).toISOString(),
       durationMins: sample.durationMins,

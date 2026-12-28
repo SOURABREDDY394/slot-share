@@ -143,12 +143,12 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Right Column: Layered Ticket Halo Illustration + Tilted White Card */}
-          <div className="relative mx-auto flex w-full max-w-[480px] items-center justify-center py-6">
-            <div className="relative flex h-[330px] w-[330px] items-center justify-center rounded-full border-2 border-dotted border-[#f6c445] sm:h-[390px] sm:w-[390px]">
+          <div className="relative mx-auto flex w-full max-w-[480px] flex-col items-center justify-center pt-2 pb-2 lg:py-6">
+            <div className="relative flex h-[250px] w-[250px] items-center justify-center rounded-full border-2 border-dotted border-[#f6c445] sm:h-[340px] sm:w-[340px] lg:h-[390px] lg:w-[390px]">
               {/* Golden Sun Halo */}
-              <div className="flex h-[250px] w-[250px] items-center justify-center rounded-full border-[3px] border-[#15131a] bg-[#f6c445] shadow-[8px_8px_0_#15131a] sm:h-[296px] sm:w-[296px]">
+              <div className="flex h-[196px] w-[196px] items-center justify-center rounded-full border-[3px] border-[#15131a] bg-[#f6c445] shadow-[6px_6px_0_#15131a] sm:h-[260px] sm:w-[260px] lg:h-[296px] lg:w-[296px] lg:shadow-[8px_8px_0_#15131a]">
                 {/* Stylized Dual Ticket SVG Art */}
-                <svg viewBox="0 0 220 220" className="h-[190px] w-[190px] sm:h-[225px] sm:w-[225px]" aria-hidden>
+                <svg viewBox="0 0 220 220" className="h-[155px] w-[155px] sm:h-[195px] sm:w-[195px] lg:h-[225px] lg:w-[225px]" aria-hidden>
                   {/* Back pink ticket */}
                   <g transform="rotate(14 115 110)">
                     <rect x="48" y="64" width="128" height="82" rx="10" fill="#ff8fb1" stroke="#15131a" strokeWidth="5" />
@@ -169,25 +169,25 @@ export const HomePage: React.FC = () => {
               </div>
 
               {/* Crisp Corner Stickers */}
-              <span className="absolute -top-1 right-6 rounded border-2 border-[#15131a] bg-[#2f9e7a] px-2.5 py-1 text-[11px] font-bold text-white shadow-[3px_3px_0_#15131a] rotate-3">
+              <span className="absolute -top-2 right-2 sm:right-6 rounded border-2 border-[#15131a] bg-[#2f9e7a] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-white shadow-[3px_3px_0_#15131a] rotate-3">
                 OPEN NOW
               </span>
-              <span className="absolute top-14 -right-3 rounded border-2 border-[#15131a] bg-[#15131a] px-3 py-1.5 text-[11px] font-bold text-[#ff8fb1] shadow-[3px_3px_0_#d7263d] -rotate-2">
+              <span className="absolute top-12 -right-2 sm:-right-3 rounded border-2 border-[#15131a] bg-[#15131a] px-2 py-1 sm:px-3 sm:py-1.5 text-[10px] sm:text-[11px] font-bold text-[#ff8fb1] shadow-[3px_3px_0_#d7263d] -rotate-2">
                 🎬 IMAX · GIGS
               </span>
-              <span className="absolute bottom-8 -right-2 rounded border-2 border-[#15131a] bg-[#ff8fb1] px-2.5 py-1 text-[11px] font-bold text-[#15131a] shadow-[3px_3px_0_#15131a] -rotate-3">
+              <span className="absolute bottom-6 -right-1 sm:-right-2 rounded border-2 border-[#15131a] bg-[#ff8fb1] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-[#15131a] shadow-[3px_3px_0_#15131a] -rotate-3">
                 🍽 TABLES
               </span>
-              <span className="absolute top-8 -left-2 flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#15131a] bg-white text-sm font-black text-[#d7263d] shadow-[3px_3px_0_#15131a]">
+              <span className="absolute top-6 -left-1 sm:-left-2 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border-2 border-[#15131a] bg-white text-xs sm:text-sm font-black text-[#d7263d] shadow-[3px_3px_0_#15131a]">
                 ★
               </span>
             </div>
 
-            {/* Tilted White Featured Ticket Card */}
+            {/* Tilted White Featured Ticket Card — stacked below halo on mobile, overlapping on desktop */}
             {featured && (
               <div
                 onClick={() => openSlot(featured.id)}
-                className="tilt-featured absolute -bottom-3 -left-1 w-[295px] sm:w-[320px] rounded-[6px] border-[2.5px] border-[#15131a] bg-[#fbf7ef] p-5 text-[#15131a] shadow-[8px_8px_0_#15131a] cursor-pointer"
+                className="tilt-featured relative mt-6 w-full max-w-[360px] lg:mt-0 lg:absolute lg:-bottom-3 lg:-left-1 lg:w-[320px] rounded-[6px] border-[2.5px] border-[#15131a] bg-[#fbf7ef] p-4 sm:p-5 text-[#15131a] shadow-[6px_6px_0_#15131a] lg:shadow-[8px_8px_0_#15131a] cursor-pointer"
               >
                 <div className="flex items-start gap-3">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[6px] border-2 border-[#15131a] bg-[#ff8fb1]/55">
@@ -459,7 +459,7 @@ export const HomePage: React.FC = () => {
       {/* ============================================================
           6. DEEP INK FOOTER (#15131a)
       ============================================================ */}
-      <footer className="bg-[#15131a] text-[#fbf7ef]">
+      <footer className="bg-[#15131a] text-[#fbf7ef] pb-20 lg:pb-0">
         <div className="saek-strip" />
         <div className="mx-auto max-w-[1380px] px-4 py-14 md:px-6">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">

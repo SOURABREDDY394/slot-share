@@ -229,16 +229,34 @@
   box-shadow: 4px 4px 0 var(--c-blue);
 }
 
-/* Tilted Accent Helpers */
+/* Tilted Accent Helpers (straight on phones for clean zero-clip framing) */
 .tilt-hero-strip {
-  transform: rotate(-1.1deg);
+  transform: none;
 }
 .tilt-featured {
-  transform: rotate(-2deg);
+  transform: none;
   transition: transform 0.25s ease;
 }
-.tilt-featured:hover {
-  transform: rotate(0deg) translateY(-3px);
+@media (min-width: 1024px) {
+  .tilt-hero-strip {
+    transform: rotate(-1.1deg);
+  }
+  .tilt-featured {
+    transform: rotate(-2deg);
+  }
+  .tilt-featured:hover {
+    transform: rotate(0deg) translateY(-3px);
+  }
+}
+
+/* Mobile tap highlight cleanup */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Bottom bar safe inset */
+.mobile-nav-safe {
+  padding-bottom: max(0.4rem, env(safe-area-inset-bottom));
 }
 
 /* Pill Navigation Hover */

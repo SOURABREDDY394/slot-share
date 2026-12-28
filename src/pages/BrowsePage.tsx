@@ -50,7 +50,7 @@ export const BrowsePage: React.FC = () => {
                 `${browseCategory === 'All' ? 'Any drop' : browseCategory} alert`,
                 browseCategory,
                 query || 'Any',
-                150,
+                3000,
               )
             }
             className="dl-btn dl-btn-paper !py-2 !text-xs"

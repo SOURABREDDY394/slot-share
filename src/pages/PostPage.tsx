@@ -17,13 +17,13 @@ export const PostPage: React.FC = () => {
   const [category, setCategory] = useState<SlotCategory>('Movies');
   const [title, setTitle] = useState('');
   const [venue, setVenue] = useState('');
-  const [area, setArea] = useState('SoMa');
+  const [area, setArea] = useState('Koramangala');
   const [address, setAddress] = useState('');
   const [startInput, setStartInput] = useState(defaultStart(4));
   const [quantity, setQuantity] = useState(2);
   const [allowSplit, setAllowSplit] = useState(true);
-  const [originalPrice, setOriginalPrice] = useState(54);
-  const [price, setPrice] = useState(30);
+  const [originalPrice, setOriginalPrice] = useState(1200);
+  const [price, setPrice] = useState(700);
   const [mode, setMode] = useState<SaleMode>('instant');
   const [swapFor, setSwapFor] = useState('');
   const [handover, setHandover] = useState<HandoverMethod>('QR Ticket Transfer');
@@ -85,7 +85,7 @@ export const PostPage: React.FC = () => {
       venue: venue.trim() || 'Local Venue',
       address: address.trim() || area,
       area: area.trim() || 'Downtown',
-      city: 'San Francisco',
+      city: 'Bengaluru',
       startAt: new Date(startMs).toISOString(),
       endAt: new Date(startMs + 120 * 60000).toISOString(),
       durationMins: 120,
@@ -220,7 +220,7 @@ export const PostPage: React.FC = () => {
                 <input value={language} onChange={(e) => setLanguage(e.target.value)} placeholder="Language" className="dl-input" />
                 <input value={screen} onChange={(e) => setScreen(e.target.value)} placeholder="Screen / Audi (e.g. Audi 3)" className="dl-input" />
                 <input value={seats} onChange={(e) => setSeats(e.target.value)} placeholder="Seats (e.g. F11, F12)" className="dl-input" />
-                <input value={ticketApp} onChange={(e) => setTicketApp(e.target.value)} placeholder="App (AMC, BookMyShow...)" className="dl-input sm:col-span-2" />
+                <input value={ticketApp} onChange={(e) => setTicketApp(e.target.value)} placeholder="App (BookMyShow, District, PVR...)" className="dl-input sm:col-span-2" />
               </div>
             )}
             {category === 'Concerts & Events' && (
@@ -235,7 +235,7 @@ export const PostPage: React.FC = () => {
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <input value={cuisine} onChange={(e) => setCuisine(e.target.value)} placeholder="Cuisine" className="dl-input" />
                 <input value={tableArea} onChange={(e) => setTableArea(e.target.value)} placeholder="Area (Rooftop, Booth)" className="dl-input" />
-                <input type="number" min={0} value={depositIncluded} onChange={(e) => setDepositIncluded(Number(e.target.value))} placeholder="Deposit ($)" className="dl-input" />
+                <input type="number" min={0} value={depositIncluded} onChange={(e) => setDepositIncluded(Number(e.target.value))} placeholder="Deposit / Cover (₹)" className="dl-input" />
               </div>
             )}
             {category === 'Sports & Courts' && (
@@ -270,11 +270,11 @@ export const PostPage: React.FC = () => {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] font-bold text-[#15131a]/70">Original price ($)</label>
+                <label className="text-[11px] font-bold text-[#15131a]/70">Original price (₹)</label>
                 <input type="number" min={0} value={originalPrice} onChange={(e) => setOriginalPrice(Number(e.target.value))} className="dl-input mt-1 font-display text-2xl" />
               </div>
               <div>
-                <label className="text-[11px] font-bold text-[#15131a]/70">Your price ($)</label>
+                <label className="text-[11px] font-bold text-[#15131a]/70">Your price (₹)</label>
                 <input type="number" min={0} disabled={mode === 'free'} value={effectivePrice} onChange={(e) => setPrice(Number(e.target.value))} className="dl-input mt-1 font-display text-2xl text-[#d7263d]" />
               </div>
             </div>

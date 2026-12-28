@@ -23,21 +23,18 @@ export const CATEGORY_SHORT: Record<SlotCategory, string> = {
 };
 
 export function formatMoney(amount: number, showSign = false): string {
-  const abs = Math.abs(amount);
-  const s = abs.toLocaleString('en-US', {
-    minimumFractionDigits: abs % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  });
-  if (showSign) return amount >= 0 ? `+$${s}` : `-$${s}`;
-  return amount < 0 ? `-$${s}` : `$${s}`;
+  const abs = Math.abs(Math.round(amount));
+  const s = abs.toLocaleString('en-IN');
+  if (showSign) return amount >= 0 ? `+₹${s}` : `-₹${s}`;
+  return amount < 0 ? `-₹${s}` : `₹${s}`;
 }
 
 export function formatTime(iso: string): string {
-  return new Date(iso).toLocaleTimeString('en-US', {
+  return new Date(iso).toLocaleTimeString('en-IN', {
     hour: '2-digit',
     minute: '2-digit',
-    hour12: false,
-  });
+    hour12: true,
+  }).toUpperCase();
 }
 
 export function formatDayLabel(iso: string): string {
@@ -48,7 +45,7 @@ export function formatDayLabel(iso: string): string {
   if (d.toDateString() === now.toDateString()) return 'TODAY';
   if (d.toDateString() === tom.toDateString()) return 'TOMORROW';
   return d
-    .toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+    .toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric' })
     .toUpperCase();
 }
 
@@ -119,7 +116,7 @@ export function buildDetailChips(slot: SlotListing): string[] {
   if (d.section) out.push(d.section);
   if (d.gate) out.push(d.gate);
   if (d.partySize) out.push(`Table for ${d.partySize}`);
-  if (d.depositIncluded) out.push(`$${d.depositIncluded} deposit`);
+  if (d.depositIncluded) out.push(`₹${d.depositIncluded.toLocaleString('en-IN')} deposit`);
   if (d.tableArea) out.push(d.tableArea);
   if (d.cuisine) out.push(d.cuisine);
   if (d.courtNumber) out.push(d.courtNumber);

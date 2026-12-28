@@ -10,7 +10,7 @@ export const SwapsPage: React.FC = () => {
   const [label, setLabel] = useState('');
   const [category, setCategory] = useState<SlotCategory | 'All'>('Movies');
   const [area, setArea] = useState('Any');
-  const [maxPrice, setMaxPrice] = useState(50);
+  const [maxPrice, setMaxPrice] = useState(1500);
 
   const swapItems = state.slots.filter((s) => s.status === 'available' && s.mode === 'swap');
 
@@ -64,7 +64,7 @@ export const SwapsPage: React.FC = () => {
             </div>
             <div>
               <label className="text-xs font-bold text-[#15131a]">Max price: {formatMoney(maxPrice)}</label>
-              <input type="range" min={0} max={250} step={5} value={maxPrice} onChange={(e) => setMaxPrice(Number(e.target.value))} className="mt-1 w-full accent-[#d7263d]" />
+              <input type="range" min={0} max={8000} step={100} value={maxPrice} onChange={(e) => setMaxPrice(Number(e.target.value))} className="mt-1 w-full accent-[#d7263d]" />
             </div>
             <button type="submit" className="dl-btn dl-btn-red !w-full">
               <Plus className="h-4 w-4" /> Save alert
