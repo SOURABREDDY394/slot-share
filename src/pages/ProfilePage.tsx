@@ -3,7 +3,7 @@ import { LogOut, RotateCcw, Star } from 'lucide-react';
 import { useSlotShare } from '../context/SlotShareContext';
 
 export const ProfilePage: React.FC = () => {
-  const { state, currentUser, switchUser, resetDemo, signOut } = useSlotShare();
+  const { state, currentUser, switchUser, resetDemo, signOut, cloudStatus } = useSlotShare();
 
   return (
     <div className="min-h-screen bg-[#fbf7ef] pb-24 lg:pb-20">
@@ -48,6 +48,24 @@ export const ProfilePage: React.FC = () => {
             <div>
               <div className="font-display text-xl text-[#15131a]">About</div>
               <p className="mt-2 text-sm text-[#15131a]/80">{currentUser.bio}</p>
+              <div className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-[#15131a] bg-[#fbf7ef] px-3 py-1 text-xs font-bold">
+                <span
+                  className="h-2.5 w-2.5 rounded-full border border-[#15131a]"
+                  style={{
+                    background:
+                      cloudStatus === 'connected'
+                        ? '#2f9e7a'
+                        : cloudStatus === 'connecting'
+                        ? '#f6c445'
+                        : '#ff8fb1',
+                  }}
+                />
+                {cloudStatus === 'connected'
+                  ? 'Supabase Realtime Connected'
+                  : cloudStatus === 'connecting'
+                  ? 'Connecting to Supabase...'
+                  : 'Local Demo Mode (run supabase/schema.sql)'}
+              </div>
             </div>
             <div className="flex flex-wrap gap-2.5">
               <button onClick={resetDemo} className="dl-btn dl-btn-paper !text-xs">

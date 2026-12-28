@@ -1,5 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { EXTRA_DROPS, SEED_STATE } from '../data/seed';
+import { fetchAllFromSupabase, rowToMessage, rowToOffer, rowToSlot, slotToRow, userToRow } from '../lib/db';
+import { supabase } from '../lib/supabase';
 import type {
   AppView,
   AuthMode,
@@ -49,6 +51,8 @@ interface CtxValue {
   continueAsGuest: () => void;
   signOut: () => void;
   openAuthGate: () => void;
+  cloudStatus: 'connecting' | 'connected' | 'local';
+  cloudMessage?: string;
 
   // Actions
   postSlot: (
@@ -101,6 +105,8 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeThreadId, setActiveThreadId] = useState<string | null>('t-10');
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [cloudStatus, setCloudStatus] = useState<'connecting' | 'connected' | 'local'>(supabase ? 'connecting' : 'local');
+  const [cloudMessage, setCloudMessage] = useState<string | undefined>(undefined);
   const dropRef = useRef(0);
   const chanRef = useRef<BroadcastChannel | null>(null);
 
@@ -108,6 +114,84 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   useEffect(() => {
     document.body.dataset.theme = state.theme || 'night';
   }, [state.theme]);
+
+  // Initial Supabase load + live Realtime sync (falls back cleanly to localStorage if schema isn't applied yet)
+  useEffect(() => {
+    if (!supabase) return;
+    let cancelled = false;
+
+    fetchAllFromSupabase().then((res) => {
+      if (cancelled) return;
+      if (!res.connected) {
+        setCloudStatus('local');
+        setCloudMessage(res.reason);
+        return;
+      }
+      setCloudStatus('connected');
+      setCloudMessage(undefined);
+      if (res.users.length > 0 || res.slots.length > 0) {
+        setState((p) => {
+          const validUser = res.users.some((u) => u.id === p.currentUserId)
+            ? p.currentUserId
+            : res.users[0]?.id || p.currentUserId;
+          const savedIds = res.savedRows
+            .filter((r: { user_id: string }) => r.user_id === validUser)
+            .map((r: { slot_id: string }) => r.slot_id);
+          return {
+            ...p,
+            users: res.users.length ? res.users : p.users,
+            slots: res.slots.length ? res.slots : p.slots,
+            offers: res.offers,
+            alerts: res.alerts.length ? res.alerts : p.alerts,
+            messages: res.messages,
+            walletEntries: res.walletEntries,
+            savedIds: savedIds.length ? savedIds : p.savedIds,
+            currentUserId: validUser,
+          };
+        });
+      }
+    });
+
+    const rt = supabase
+      .channel('slotshare-live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'slots' }, (payload) => {
+        if (payload.eventType === 'INSERT' && payload.new) {
+          const incoming = rowToSlot(payload.new);
+          setState((p) =>
+            p.slots.some((s) => s.id === incoming.id) ? p : { ...p, slots: [incoming, ...p.slots] },
+          );
+        } else if (payload.eventType === 'UPDATE' && payload.new) {
+          const updated = rowToSlot(payload.new);
+          setState((p) => ({
+            ...p,
+            slots: p.slots.map((s) => (s.id === updated.id ? updated : s)),
+          }));
+        } else if (payload.eventType === 'DELETE' && payload.old) {
+          const delId = (payload.old as { id?: string }).id;
+          if (delId) setState((p) => ({ ...p, slots: p.slots.filter((s) => s.id !== delId) }));
+        }
+      })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, (payload) => {
+        if (!payload.new) return;
+        const msg = rowToMessage(payload.new);
+        setState((p) =>
+          p.messages.some((m) => m.id === msg.id) ? p : { ...p, messages: [...p.messages, msg] },
+        );
+      })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'offers' }, (payload) => {
+        if (!payload.new) return;
+        const ofr = rowToOffer(payload.new);
+        setState((p) =>
+          p.offers.some((o) => o.id === ofr.id) ? p : { ...p, offers: [ofr, ...p.offers] },
+        );
+      })
+      .subscribe();
+
+    return () => {
+      cancelled = true;
+      supabase?.removeChannel(rt);
+    };
+  }, []);
 
   // Persist + sync tabs
   useEffect(() => {
@@ -220,10 +304,13 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         reviews: [],
       };
       setState((p) => ({ ...p, users: [...p.users, newUser], currentUserId: newUser.id, authMode: 'user' }));
+      if (supabase && cloudStatus === 'connected') {
+        void supabase.from('profiles').upsert(userToRow(newUser));
+      }
       notify(`Signed in as ${displayName}`, '₹5,000 starter demo balance ready', 'ok');
     }
     setView('home');
-  }, [state.users, notify]);
+  }, [state.users, notify, cloudStatus]);
 
   const signUp = useCallback((name: string, email: string, city: string) => {
     const cleanName = name.trim() || 'New Member';
@@ -251,9 +338,12 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       reviews: [],
     };
     setState((p) => ({ ...p, users: [...p.users, newUser], currentUserId: newUser.id, authMode: 'user' }));
+    if (supabase && cloudStatus === 'connected') {
+      void supabase.from('profiles').upsert(userToRow(newUser));
+    }
     notify(`Welcome to SlotShare, ${cleanName}!`, '₹5,000 starter balance added for testing.', 'ok');
     setView('home');
-  }, [notify]);
+  }, [notify, cloudStatus]);
 
   const continueAsGuest = useCallback(() => {
     setState((p) => ({ ...p, authMode: 'guest' }));
@@ -304,19 +394,29 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         ...p.notifications,
       ],
     }));
+    if (supabase && cloudStatus === 'connected') {
+      void supabase.from('slots').insert(slotToRow(created));
+    }
     notify('Listing posted!', `${code} is now live for anyone to grab.`, 'ok');
     return created;
-  }, [currentUser.id, notify]);
+  }, [currentUser.id, notify, cloudStatus]);
 
   const toggleSave = useCallback((id: string) => {
     setState((p) => {
       const exists = p.savedIds.includes(id);
+      if (supabase && cloudStatus === 'connected') {
+        if (exists) {
+          void supabase.from('saved_slots').delete().eq('user_id', currentUser.id).eq('slot_id', id);
+        } else {
+          void supabase.from('saved_slots').upsert({ user_id: currentUser.id, slot_id: id });
+        }
+      }
       return {
         ...p,
         savedIds: exists ? p.savedIds.filter((x) => x !== id) : [...p.savedIds, id],
       };
     });
-  }, []);
+  }, [cloudStatus, currentUser.id]);
 
   const buySlot = useCallback((id: string, qty = 1): boolean => {
     const slot = state.slots.find((s) => s.id === id);
@@ -392,17 +492,38 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         ...p.notifications,
       ],
     }));
+    if (supabase && cloudStatus === 'connected') {
+      void supabase.from('slots').update({
+        status: 'confirmed',
+        buyer_id: currentUser.id,
+        quantity_available: Math.max(0, slot.quantityAvailable - qty),
+      }).eq('id', id);
+      void supabase.from('profiles').update({
+        wallet_balance: Math.round((currentUser.walletBalance - total) * 100) / 100,
+        total_saved: Math.round((currentUser.totalSaved + savedAmt) * 100) / 100,
+      }).eq('id', currentUser.id);
+      void supabase.from('wallet_entries').insert({
+        id: `we-${Date.now()}`,
+        user_id: currentUser.id,
+        type: 'paid',
+        amount: -total,
+        label: `${slot.title} (${qty}x)`,
+        ref_code: `TX-${Math.floor(10000 + Math.random() * 89999)}`,
+        created_at: nowIso,
+      });
+    }
     notify('You got it!', `Ticket & booking reference unlocked for ${slot.code}.`, 'ok');
     return true;
-  }, [state.slots, currentUser, notify]);
+  }, [state.slots, currentUser, notify, cloudStatus]);
 
   const sendOffer: CtxValue['sendOffer'] = useCallback((payload) => {
     const nowIso = new Date().toISOString();
+    const ofrId = `of-${Date.now()}`;
     setState((p) => ({
       ...p,
       offers: [
         {
-          id: `of-${Date.now()}`,
+          id: ofrId,
           ...payload,
           fromUserId: currentUser.id,
           status: 'pending',
@@ -411,8 +532,21 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         ...p.offers,
       ],
     }));
+    if (supabase && cloudStatus === 'connected') {
+      void supabase.from('offers').insert({
+        id: ofrId,
+        slot_id: payload.slotId,
+        from_user_id: currentUser.id,
+        type: payload.type,
+        amount: payload.amount ?? null,
+        swap_slot_id: payload.swapSlotId ?? null,
+        message: payload.message,
+        status: 'pending',
+        created_at: nowIso,
+      });
+    }
     notify(payload.type === 'swap' ? 'Swap sent!' : 'Offer sent!', 'Check My Bookings to track replies.', 'ok');
-  }, [currentUser.id, notify]);
+  }, [currentUser.id, notify, cloudStatus]);
 
   const respondOffer = useCallback((offerId: string, decision: 'accepted' | 'declined') => {
     const offer = state.offers.find((o) => o.id === offerId);
@@ -434,8 +568,18 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             )
           : p.slots,
     }));
+    if (supabase && cloudStatus === 'connected') {
+      void supabase.from('offers').update({ status: decision }).eq('id', offerId);
+      if (decision === 'accepted') {
+        void supabase.from('slots').update({
+          status: 'confirmed',
+          buyer_id: offer.fromUserId,
+          ...(offer.type === 'offer' && offer.amount ? { price: offer.amount } : {}),
+        }).eq('id', offer.slotId);
+      }
+    }
     notify(`Offer ${decision}`, undefined, decision === 'accepted' ? 'ok' : 'accent');
-  }, [state.offers, notify]);
+  }, [state.offers, notify, cloudStatus]);
 
   const confirmPin = useCallback((slotId: string, pin: string): boolean => {
     const slot = state.slots.find((s) => s.id === slotId);
@@ -472,17 +616,31 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         ...p.walletEntries,
       ],
     }));
+    if (supabase && cloudStatus === 'connected') {
+      void supabase.from('slots').update({ status: 'completed' }).eq('id', slotId);
+      const seller = state.users.find((u) => u.id === slot.sellerId);
+      if (seller) {
+        void supabase.from('profiles').update({
+          wallet_balance: Math.round((seller.walletBalance + slot.price) * 100) / 100,
+          total_recovered: Math.round((seller.totalRecovered + slot.price) * 100) / 100,
+          completed_transfers: seller.completedTransfers + 1,
+        }).eq('id', seller.id);
+      }
+    }
     notify('Transfer complete!', `${formatMoney(slot.price)} released to seller.`, 'ok');
     return true;
-  }, [state.slots, notify]);
+  }, [state.slots, state.users, notify, cloudStatus]);
 
   const updateSlotStatus = useCallback((slotId: string, status: SlotListing['status']) => {
     setState((p) => ({
       ...p,
       slots: p.slots.map((s) => (s.id === slotId ? { ...s, status } : s)),
     }));
+    if (supabase && cloudStatus === 'connected') {
+      void supabase.from('slots').update({ status }).eq('id', slotId);
+    }
     notify('Updated listing status', status.toUpperCase(), 'ok');
-  }, [notify]);
+  }, [notify, cloudStatus]);
 
   const deleteSlot = useCallback((slotId: string) => {
     setState((p) => ({
@@ -490,27 +648,38 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       slots: p.slots.filter((s) => s.id !== slotId),
       savedIds: p.savedIds.filter((x) => x !== slotId),
     }));
+    if (supabase && cloudStatus === 'connected') {
+      void supabase.from('slots').delete().eq('id', slotId);
+    }
     if (activeSlotId === slotId) setActiveSlotId(null);
     notify('Listing deleted');
-  }, [activeSlotId, notify]);
+  }, [activeSlotId, notify, cloudStatus]);
 
   const sendMessage = useCallback((slotId: string, text: string) => {
     if (!text.trim()) return;
+    const msg = {
+      id: `msg-${Date.now()}`,
+      slotId,
+      senderId: currentUser.id,
+      text: text.trim(),
+      at: new Date().toISOString(),
+      kind: 'user' as const,
+    };
     setState((p) => ({
       ...p,
-      messages: [
-        ...p.messages,
-        {
-          id: `msg-${Date.now()}`,
-          slotId,
-          senderId: currentUser.id,
-          text: text.trim(),
-          at: new Date().toISOString(),
-          kind: 'user',
-        },
-      ],
+      messages: [...p.messages, msg],
     }));
-  }, [currentUser.id]);
+    if (supabase && cloudStatus === 'connected') {
+      void supabase.from('messages').insert({
+        id: msg.id,
+        slot_id: msg.slotId,
+        sender_id: msg.senderId,
+        text: msg.text,
+        kind: msg.kind,
+        created_at: msg.at,
+      });
+    }
+  }, [currentUser.id, cloudStatus]);
 
   const createAlert = useCallback((label: string, category: SlotCategory | 'All', area: string, maxPrice: number) => {
     setState((p) => ({
@@ -691,6 +860,8 @@ export const SlotShareProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         continueAsGuest,
         signOut,
         openAuthGate,
+        cloudStatus,
+        cloudMessage,
         postSlot,
         toggleSave,
         buySlot,
