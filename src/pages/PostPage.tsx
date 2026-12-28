@@ -143,7 +143,7 @@ export const PostPage: React.FC = () => {
   const disc = savingsPct(originalPrice, effectivePrice);
 
   return (
-    <div className="min-h-screen bg-[#fbf7ef] pb-20">
+    <div className="min-h-screen bg-[#fbf7ef] pb-24 lg:pb-20">
       <div className="border-b-[2.5px] border-[#15131a] bg-[#ff8fb1] py-10">
         <div className="mx-auto max-w-[1320px] px-4 md:px-6">
           <span className="dl-mark text-[#15131a]/80">POST A LISTING</span>

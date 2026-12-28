@@ -35,7 +35,7 @@ export const BrowsePage: React.FC = () => {
   }, [state.slots, browseCategory, modeFilter, query, sort]);
 
   return (
-    <div className="min-h-screen bg-[#fbf7ef] pb-20">
+    <div className="min-h-screen bg-[#fbf7ef] pb-24 lg:pb-20">
       <div className="border-b-[2.5px] border-[#15131a] bg-[#f6c445] py-10">
         <div className="mx-auto flex max-w-[1380px] flex-col gap-4 px-4 md:flex-row md:items-end md:justify-between md:px-6">
           <div>

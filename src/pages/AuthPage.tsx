@@ -114,9 +114,9 @@ export const AuthPage: React.FC = () => {
         </div>
 
         {/* RIGHT: Warm Cream Auth Card */}
-        <div className="order-1 lg:order-2 flex items-center justify-center px-4 py-8 sm:px-6 md:px-10">
+        <div className="order-1 lg:order-2 flex items-center justify-center px-3.5 py-6 sm:px-6 md:px-10">
           <div className="w-full max-w-[440px]">
-            <div className="rounded-[6px] border-[3px] border-[#15131a] bg-white p-7 md:p-8 shadow-[8px_8px_0_#15131a]">
+            <div className="rounded-[6px] border-[3px] border-[#15131a] bg-white p-5 sm:p-7 md:p-8 shadow-[5px_5px_0_#15131a] sm:shadow-[8px_8px_0_#15131a]">
               {/* Mode Toggle */}
               <div className="grid grid-cols-2 gap-1.5 rounded-[6px] border-2 border-[#15131a] bg-[#fbf7ef] p-1">
                 <button
@@ -238,7 +238,7 @@ export const AuthPage: React.FC = () => {
                   Quick Demo Sign-In
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {state.users.slice(0, 3).map((u) => (
+                  {state.users.map((u) => (
                     <button
                       key={u.id}
                       type="button"

@@ -15,7 +15,7 @@ export const SwapsPage: React.FC = () => {
   const swapItems = state.slots.filter((s) => s.status === 'available' && s.mode === 'swap');
 
   return (
-    <div className="min-h-screen bg-[#fbf7ef] pb-20">
+    <div className="min-h-screen bg-[#fbf7ef] pb-24 lg:pb-20">
       <div className="border-b-[2.5px] border-[#15131a] bg-[#2f9e7a] py-10 text-[#fbf7ef]">
         <div className="mx-auto max-w-[1380px] px-4 md:px-6">
           <span className="dl-mark text-[#f6c445]">TRADE &amp; WATCH</span>

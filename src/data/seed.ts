@@ -12,10 +12,10 @@ export const SEED_STATE: SlotShareState = {
   users: [
     {
       id: 'u-sourab',
-      name: 'Sourab K',
+      name: 'Sourab',
       handle: '@sourab',
       city: 'Bengaluru',
-      initials: 'SK',
+      initials: 'S',
       memberSince: '2025',
       verifiedEmail: true,
       verifiedPhone: true,
@@ -47,6 +47,34 @@ export const SEED_STATE: SlotShareState = {
       ],
     },
     {
+      id: 'u-prathibha',
+      name: 'Prathibha',
+      handle: '@prathibha',
+      city: 'Bengaluru',
+      initials: 'P',
+      memberSince: '2025',
+      verifiedEmail: true,
+      verifiedPhone: true,
+      verifiedId: true,
+      completedTransfers: 14,
+      rating: 4.9,
+      reviewCount: 11,
+      walletBalance: 6200,
+      totalSaved: 5800,
+      totalRecovered: 4100,
+      bio: 'Loves weekend movies, brunch tables, and live shows. Quick ticket transfers on WhatsApp & BMS.',
+      reviews: [
+        {
+          id: 'rev-pr1',
+          byName: 'Sourab',
+          rating: 5,
+          comment: 'Super quick transfer and great front-row seats!',
+          itemTitle: 'Standup Comedy Night',
+          createdAt: iso(-4 * 24 * hr),
+        },
+      ],
+    },
+    {
       id: 'u-priya',
       name: 'Priya S.',
       handle: '@priya',
@@ -66,7 +94,7 @@ export const SEED_STATE: SlotShareState = {
       reviews: [
         {
           id: 'rev-3',
-          byName: 'Sourab K',
+          byName: 'Sourab',
           rating: 5,
           comment: 'Fast reply and clear ticket transfer on District app.',
           itemTitle: 'Anirudh Live — Fan Pit',
@@ -552,7 +580,7 @@ export const SEED_STATE: SlotShareState = {
       slotId: 't-10',
       senderId: 'system',
       kind: 'system',
-      text: 'Booking confirmed for Sourab K. Ref KAZ-11208 & check-in PIN unlocked.',
+      text: 'Booking confirmed for Sourab. Ref KAZ-11208 & check-in PIN unlocked.',
       at: iso(-55 * min),
     },
     {

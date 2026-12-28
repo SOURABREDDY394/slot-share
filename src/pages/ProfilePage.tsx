@@ -6,7 +6,7 @@ export const ProfilePage: React.FC = () => {
   const { state, currentUser, switchUser, resetDemo, signOut } = useSlotShare();
 
   return (
-    <div className="min-h-screen bg-[#fbf7ef] pb-20">
+    <div className="min-h-screen bg-[#fbf7ef] pb-24 lg:pb-20">
       <div className="border-b-[2.5px] border-[#15131a] bg-[#2f9e7a] py-10 text-white">
         <div className="mx-auto max-w-[1200px] px-4 md:px-6 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">

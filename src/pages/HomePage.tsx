@@ -169,16 +169,16 @@ export const HomePage: React.FC = () => {
               </div>
 
               {/* Crisp Corner Stickers */}
-              <span className="absolute -top-2 right-2 sm:right-6 rounded border-2 border-[#15131a] bg-[#2f9e7a] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-white shadow-[3px_3px_0_#15131a] rotate-3">
+              <span className="absolute -top-2 right-1 sm:right-6 rounded border-2 border-[#15131a] bg-[#2f9e7a] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-white shadow-[3px_3px_0_#15131a] rotate-3">
                 OPEN NOW
               </span>
-              <span className="absolute top-12 -right-2 sm:-right-3 rounded border-2 border-[#15131a] bg-[#15131a] px-2 py-1 sm:px-3 sm:py-1.5 text-[10px] sm:text-[11px] font-bold text-[#ff8fb1] shadow-[3px_3px_0_#d7263d] -rotate-2">
+              <span className="absolute top-12 right-0 sm:-right-3 rounded border-2 border-[#15131a] bg-[#15131a] px-2 py-1 sm:px-3 sm:py-1.5 text-[10px] sm:text-[11px] font-bold text-[#ff8fb1] shadow-[3px_3px_0_#d7263d] -rotate-2">
                 🎬 IMAX · GIGS
               </span>
-              <span className="absolute bottom-6 -right-1 sm:-right-2 rounded border-2 border-[#15131a] bg-[#ff8fb1] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-[#15131a] shadow-[3px_3px_0_#15131a] -rotate-3">
+              <span className="absolute bottom-6 right-0 sm:-right-2 rounded border-2 border-[#15131a] bg-[#ff8fb1] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-[#15131a] shadow-[3px_3px_0_#15131a] -rotate-3">
                 🍽 TABLES
               </span>
-              <span className="absolute top-6 -left-1 sm:-left-2 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border-2 border-[#15131a] bg-white text-xs sm:text-sm font-black text-[#d7263d] shadow-[3px_3px_0_#15131a]">
+              <span className="absolute top-6 left-0 sm:-left-2 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border-2 border-[#15131a] bg-white text-xs sm:text-sm font-black text-[#d7263d] shadow-[3px_3px_0_#15131a]">
                 ★
               </span>
             </div>
@@ -294,7 +294,7 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 items-center gap-8 rounded-[6px] border-[3px] border-[#15131a] bg-[#fbf7ef] p-6 md:p-9 shadow-[8px_8px_0_#15131a] lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="grid grid-cols-1 items-center gap-6 md:gap-8 rounded-[6px] border-[3px] border-[#15131a] bg-[#fbf7ef] p-4 sm:p-6 md:p-9 shadow-[5px_5px_0_#15131a] sm:shadow-[8px_8px_0_#15131a] lg:grid-cols-[1.2fr_0.8fr]">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded border-2 border-[#15131a] bg-[#f6c445] px-2.5 py-0.5 text-xs font-bold">
@@ -346,7 +346,7 @@ export const HomePage: React.FC = () => {
                   <div className="text-[11px] font-bold uppercase tracking-widest text-[#ff8fb1]">
                     {spotlightItem.details.seats ? 'SEAT NUMBERS' : spotlightItem.details.tableArea ? 'TABLE AREA' : 'SECTION'}
                   </div>
-                  <div className="mt-1 font-display text-[2.4rem] leading-none text-white">
+                  <div className="mt-1 font-display text-[1.75rem] sm:text-[2.4rem] leading-tight text-white break-words">
                     {spotlightItem.details.seats || spotlightItem.details.tableArea || spotlightItem.details.section || spotlightItem.area}
                   </div>
                 </div>

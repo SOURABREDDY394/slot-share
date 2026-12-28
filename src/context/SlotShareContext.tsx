@@ -11,8 +11,8 @@ import type {
 } from '../types';
 import { formatMoney, maskRef, randomCode, randomPin } from '../utils/format';
 
-const STORAGE_KEY = 'slotshare_v3_inr';
-const CHANNEL_NAME = 'slotshare_v3_sync';
+const STORAGE_KEY = 'slotshare_v4_inr';
+const CHANNEL_NAME = 'slotshare_v4_sync';
 
 export interface ToastItem {
   id: string;
