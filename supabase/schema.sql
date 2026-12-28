@@ -150,10 +150,28 @@ create policy "public_all_wallet" on public.wallet_entries for all using (true) 
 drop policy if exists "public_all_saved" on public.saved_slots;
 create policy "public_all_saved" on public.saved_slots for all using (true) with check (true);
 
--- Enable Realtime updates
-alter publication supabase_realtime add table public.slots;
-alter publication supabase_realtime add table public.messages;
-alter publication supabase_realtime add table public.offers;
+-- Enable Realtime updates (safe if re-run)
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'slots'
+  ) then
+    alter publication supabase_realtime add table public.slots;
+  end if;
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'messages'
+  ) then
+    alter publication supabase_realtime add table public.messages;
+  end if;
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'offers'
+  ) then
+    alter publication supabase_realtime add table public.offers;
+  end if;
+end $$;
 
 -- =====================================================================
 -- Seed Profiles (Sourab, Prathibha, Priya S., Maya Nair)
